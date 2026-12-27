@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prático">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<title>Cartões do concurso de prático</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#14171a,#f1f1ee);--soft:light-dark(#565c61,#a9afb3);--line:light-dark(#c9cccd,#454b50);--paper:light-dark(#fbfaf5,#23272b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:max(14px,env(safe-area-inset-top)) 16px 0;width:100%;max-width:900px;margin:auto;flex:none}
+h1{font-size:22px;line-height:1.1;font-weight:800;font-stretch:112%;margin:0}
+#estado{margin:2px 0 8px;font-size:14px;color:var(--soft)}
+button{font:inherit;font-weight:600;color:inherit;min-height:44px;border:0;background:none;cursor:pointer;border-radius:22px;padding:0 16px}
+button:focus-visible,#deck:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;scrollbar-width:none}
+.row button{flex:none;border:2px solid var(--line);display:flex;align-items:center;gap:8px}
+.row button[aria-pressed=true]{background:var(--c,var(--ink));color:var(--t,var(--bg));border-color:transparent}
+.row i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.row [aria-pressed=true] i{display:none}
+#deck{flex:1;min-height:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;--w:min(84vw,560px);padding:10px calc(50% - var(--w)/2);scrollbar-width:none;width:100%}
+#deck::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
+article{flex:none;width:var(--w);max-height:640px;margin-block:auto;height:100%;scroll-snap-align:center;scroll-snap-stop:always;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--c);cursor:pointer}
+.q{background:var(--c);color:var(--t);padding:14px 22px 22px;flex:0 0 auto;min-height:50%;max-height:72%;display:flex;flex-direction:column;overflow-y:auto}
+.holes{flex:none;height:14px;margin-bottom:14px;background:radial-gradient(circle,var(--bg) 6px,transparent 6.6px) center/30px 14px repeat-x}
+.q small{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.q p{font-size:clamp(20px,3vh + .6vw,29px);line-height:1.2;font-weight:700;margin:auto 0;padding-top:10px;text-wrap:pretty}
+.a{flex:1 1 0;padding:18px 22px;display:flex;flex-direction:column;overflow-y:auto}
+.a p{font-size:clamp(17px,2.2vh + .3vw,21px);margin:auto 0;text-wrap:pretty}
+.a button{margin:auto;border:2px solid var(--line);flex:none}
+article svg{display:block;width:100%;max-height:min(290px,26vh);flex:none;margin:auto 0 10px}article.fig.on .q{min-height:0;padding-bottom:14px}article.fig.on .q p{font-size:clamp(17px,2.4vh,22px)}article.fig.on .holes{margin-bottom:8px}article.fig .a{padding-block:10px}article.fig .a p{font-size:clamp(15px,2.1vh,19px);line-height:1.3}
+article.long.on .q{min-height:0;padding-bottom:14px}article.long.on .q p{font-size:clamp(17px,2.4vh,22px)}article.long.on .holes{margin-bottom:8px}article.long .a{padding-block:12px}article.long .a p{font-size:clamp(15px,2.1vh,19px);line-height:1.3}article.fig.on .a::after,article.big.on .a::after{content:'';position:sticky;bottom:-10px;flex:none;height:26px;margin-top:-8px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+article .a p svg{margin:8px 0}
+article.on .show,article:not(.on) .a p,article:not(.on) svg{display:none}
+footer{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;padding:6px 16px max(12px,env(safe-area-inset-bottom))}
+footer button{border:2px solid var(--line)}
+#prev,#next{width:52px;padding:0;font-size:22px}
+#pos{min-width:76px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#mark[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+#mark{min-width:136px}
+.none{margin:auto;text-align:center;color:var(--soft);width:var(--w);flex:none}
+[hidden]{display:none!important}
+#glo{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:900px;margin:0 auto;padding:8px 16px 32px}
+#busca{width:100%;height:46px;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:0 14px}
+#busca:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#lista h2{font-size:17px;margin:20px 0 4px;padding:7px 14px;border-radius:10px;background:var(--c);color:var(--t)}
+#lista dl{margin:0;columns:2 340px;column-gap:28px}
+#lista dl div{break-inside:avoid;padding:9px 14px;border-bottom:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0;color:var(--soft)}
+</style></head><body>
+<header><h1>Cartões do concurso de prático</h1><p id="estado" role="status">Abrindo os cartões</p><div class="row" id="temas" role="group" aria-label="Filtrar cartões"></div>
+<div class="row" role="group" aria-label="Opções"><button id="glb" aria-pressed="false">Glossário</button><button id="mix">Embaralhar</button><button id="all" aria-pressed="false">Respostas à vista</button></div></header>
+<main id="deck" tabindex="0" aria-label="Cartões, passe para o lado"></main>
+<section id="glo" hidden aria-label="Glossário inglês e português"><input id="busca" type="search" placeholder="Buscar em inglês ou português" aria-label="Buscar termo"><div id="lista"></div></section>
+<footer><button id="prev" aria-label="Cartão anterior">←</button><span id="pos" aria-live="polite"></span><button id="next" aria-label="Próximo cartão">→</button><button id="mark" aria-pressed="false">Rever</button></footer>
+<script>{
+// Matérias do concurso: nome, cor do cartão, cor do texto. O filtro só mostra as que já têm cartões.
+const M={
+ manobra:['Manobrabilidade','#0b4fa8','#fff'],
+ navegacao:['Navegação','#00695f','#fff'],
+ legislacao:['Legislação e RIPEAM','#c4122f','#fff'],
+ arte:['Arte naval','#9a4a00','#fff'],
+ meteo:['Meteorologia','#6a3aa2','#fff'],
+ comunicacoes:['Comunicações','#f5c400','#14171a'],
+ gerais:['Conhecimentos gerais','#4a5055','#fff']};
+// Cartões, glossário e figuras vêm de cartoes.json
+let C=[],GL=[],F={};
+const $=i=>document.getElementById(i),K='pratico-rever',esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let rev;try{rev=JSON.parse(localStorage.getItem(K))}catch{}
+if(!rev||typeof rev!='object')rev={};
+const isRev=c=>rev[c[0]]??!!c[4];
+let tema='todos',list=[],idx=0,all=false;
+const deck=$('deck'),cards=()=>deck.querySelectorAll('article');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function chips(){
+ const n=t=>C.filter(c=>c[1]==t).length;
+ $('temas').innerHTML=[['todos',`Todos ${C.length}`],...Object.keys(M).filter(n).map(t=>[t,`${M[t][0]} ${n(t)}`]),['rever',`Para rever ${C.filter(isRev).length}`]]
+ .map(([t,l])=>`<button data-t="${t}" aria-pressed="${t==tema}" ${M[t]?`style="--c:${M[t][1]};--t:${M[t][2]}"`:''}>${M[t]?'<i></i>':''}${l}</button>`).join('')}
+function draw(){
+ deck.innerHTML=list.map(c=>{const m=M[c[1]];return `<article class="${all?'on':''} ${c[5]?'fig':c[3].length>160?'long':''} ${c[3].length>620?'big':''}" style="--c:${m[1]};--t:${m[2]}"><div class="q"><div class="holes"></div><small>${m[0]}</small><p>${esc(c[2])}</p></div><div class="a"><button class="show">Ver resposta</button>${c[5]?F[c[5]]:''}<p>${esc(c[3]).replace(/&#60;(\/?)b&#62;/g,'<$1b>').replace(/\|?\[\[(\w+)\]\]\|?/g,(_,k)=>F[k]).replace(/\|/g,'<br>')}</p></div></article>`}).join('')||'<p class="none">Nenhum cartão marcado para rever. Toque em "Rever" num cartão para ele aparecer aqui.</p>';
+ deck.scrollTo({left:0,behavior:'instant'});idx=0;info()}
+function pick(){list=C.filter(c=>tema=='todos'||(tema=='rever'?isRev(c):c[1]==tema));chips();draw()}
+function info(){
+ const c=list[idx];$('pos').textContent=c?`${idx+1} de ${list.length}`:'0 de 0';
+ $('prev').disabled=!idx;$('next').disabled=idx>=list.length-1;
+ $('prev').style.opacity=idx?1:.35;$('next').style.opacity=idx<list.length-1?1:.35;
+ $('mark').disabled=!c;const r=!!c&&isRev(c);$('mark').setAttribute('aria-pressed',r);$('mark').textContent=r?'Para rever':'Rever'}
+function go(i){const a=cards()[i];if(a)deck.scrollTo({left:a.offsetLeft-(deck.clientWidth-a.offsetWidth)/2-deck.offsetLeft,behavior:calm.matches?'auto':'smooth'})}
+deck.addEventListener('scroll',()=>{const a=cards();if(!a.length)return;
+ const s=a.length>1?a[1].offsetLeft-a[0].offsetLeft:1,i=Math.max(0,Math.min(a.length-1,Math.round(deck.scrollLeft/s)));
+ if(i!=idx){if(!all)a[idx]?.classList.remove('on');idx=i;info()}},{passive:true});
+deck.addEventListener('click',e=>{const a=e.target.closest('article');if(!a)return;const i=[...cards()].indexOf(a);if(i!=idx)go(i);else a.classList.toggle('on')});
+$('temas').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tema=b.dataset.t;pick()}});
+$('mix').onclick=()=>{for(let i=list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}draw()};
+$('all').onclick=()=>{all=!all;$('all').setAttribute('aria-pressed',all);cards().forEach(a=>a.classList.toggle('on',all))};
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+$('mark').onclick=()=>{const c=list[idx];rev[c[0]]=!isRev(c);try{localStorage.setItem(K,JSON.stringify(rev))}catch{}chips();info()};
+addEventListener('keydown',e=>{if(deck.hidden)return;if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(idx+(e.key=='ArrowRight'?1:-1))}
+ else if(e.key==' '&&!e.target.closest('button')){e.preventDefault();cards()[idx]?.classList.toggle('on')}});
+addEventListener('resize',()=>{const a=cards()[idx];if(a)deck.scrollTo({left:a.offsetLeft-(deck.clientWidth-a.offsetWidth)/2-deck.offsetLeft,behavior:'instant'})});
+const sem=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function gloss(){
+ const q=sem($('busca').value.trim()),g=GL.filter(t=>sem(t[1]+' '+t[2]).includes(q));
+ $('lista').innerHTML=Object.keys(M).map(k=>{const r=g.filter(t=>t[0]==k).sort((a,b)=>a[1].localeCompare(b[1]));
+ return r.length?`<h2 style="--c:${M[k][1]};--t:${M[k][2]}">${M[k][0]}</h2><dl>${r.map(t=>`<div><dt lang="en">${esc(t[1])}</dt><dd>${esc(t[2])}</dd></div>`).join('')}</dl>`:''}).join('')||'<p>Esse termo ainda não está no glossário.</p>'}
+$('busca').addEventListener('input',gloss);
+$('glb').onclick=()=>{const on=$('glo').hidden;$('glo').hidden=!on;for(const e of [deck,$('temas'),$('mix'),$('all'),document.querySelector('footer')])e.hidden=on;
+ $('glb').setAttribute('aria-pressed',on);$('glb').textContent=on?'Voltar aos cartões':'Glossário';if(on)gloss();else go(idx)};
+// Dados: tenta a internet; sem ela, o service worker devolve a última cópia salva.
+let bruto='';
+async function carrega(){
+ try{
+  const r=await fetch('cartoes.json',{cache:'no-cache'});if(!r.ok)throw 0;
+  const t=await r.text(),fora=r.headers.get('x-copia-salva')=='1';
+  if(t!=bruto){
+   const d=JSON.parse(t),id=list[idx]?.[0],antes=C.length;
+   C=d.cartoes.map(c=>[c.id,c.materia,c.pergunta,c.resposta,c.rever,c.figura]);
+   GL=d.glossario.map(g=>[g.materia,g.ingles,g.portugues]);F=d.figuras;bruto=t;
+   pick();const n=list.findIndex(c=>c[0]==id);
+   if(n>0&&!deck.hidden){const a=cards()[n];deck.scrollTo({left:a.offsetLeft-(deck.clientWidth-a.offsetWidth)/2-deck.offsetLeft,behavior:'instant'})}
+   if(!$('glo').hidden)gloss()}
+  $('estado').textContent=fora?`${C.length} cartões salvos no aparelho, sem internet`:`${C.length} cartões, atualizados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+ }catch{$('estado').textContent=C.length?`${C.length} cartões, sem internet`:'Não consegui abrir os cartões. Conecte à internet e abra de novo.'}}
+carrega();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)carrega()});
+addEventListener('online',carrega);
+navigator.storage?.persist?.();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+}</script></body></html>
