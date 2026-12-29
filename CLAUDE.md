@@ -17,5 +17,5 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - Matérias: `manobra`, `navegacao`, `legislacao`, `arte`, `meteo`, `comunicacoes`, `gerais`.
 - Na resposta: `<b>` para negrito, `|` para quebrar a linha, `[[chave]]` para pôr uma figura no meio.
 - Ordem: nome certo e enunciado, por quê, pegadinha, inglês, macete. Todo cartão tem macete.
-- Figuras: SVG com `viewBox` de 460 por 290, `currentColor` nos traços e nos textos neutros, `aria-label` descrevendo.
+- Figuras: SVG com `viewBox` de 460 por 290, `currentColor` nos traços e nos textos neutros, `aria-label` descrevendo. Toda letra ou sigla que aparece na figura é explicada no texto do cartão ou na legenda.
 - Todo termo novo em inglês entra também em `glossario`.
