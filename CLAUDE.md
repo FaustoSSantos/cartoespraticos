@@ -7,6 +7,7 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - Só entra cartão de pergunta que foi feita na conversa e cuja explicação foi entendida. O que foi errado vira cartão; resposta imprecisa conta como erro.
 - Não acrescentar perguntas por conta própria.
 - Pergunta em inglês tem resposta em inglês, com os termos traduzidos.
+- Todo cartão tem os termos em inglês, sempre, sem o usuário precisar pedir, e os termos novos vão para o glossário.
 - Cartão de manobra leva figura.
 - Conferir legislação no texto oficial.
 
