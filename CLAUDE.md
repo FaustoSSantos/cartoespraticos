@@ -11,6 +11,8 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - Cartão de manobra leva figura.
 - Conferir legislação no texto oficial.
 - Antes de montar a resposta, ver no edital de 2012 e na bibliografia atual da NORMAM-311 (repositório privado `materialdeestudo`, pasta `editais`) qual livro ou norma trata do assunto. Usar os termos dessa fonte e citá-la no cartão, em `<b>Fonte:</b>`.
+- Em cartão novo, procurar o assunto nas provas de 2006, 2008, 2011 e 2012 (`materialdeestudo`, `textos/prova-ANO.txt` e `provas/indice-por-tema.md`). Se caiu, pôr `<b>Já caiu:</b>` com ano, número da questão e o que a banca cobrou, em resumo, sem copiar o enunciado. Se não caiu, não pôr nada.
+- Gabarito antigo não é prova de que a resposta vale hoje. Se a questão depende de norma, conferir na norma em vigor e, se mudou o número ou o conteúdo, pôr `<b>Atenção, a norma mudou:</b>`.
 
 ## Formato
 - Cartão: `id` fixo (não mudar, guarda a marcação de "rever"), `materia`, `pergunta`, `resposta`, `rever`, `figura` opcional.
