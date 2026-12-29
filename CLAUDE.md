@@ -10,6 +10,7 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - Todo cartão tem os termos em inglês, sempre, sem o usuário precisar pedir, e os termos novos vão para o glossário.
 - Cartão de manobra leva figura.
 - Conferir legislação no texto oficial.
+- Antes de montar a resposta, ver no edital de 2012 e na bibliografia atual da NORMAM-311 (repositório privado `materialdeestudo`, pasta `editais`) qual livro ou norma trata do assunto. Usar os termos dessa fonte e citá-la no cartão, em `<b>Fonte:</b>`.
 
 ## Formato
 - Cartão: `id` fixo (não mudar, guarda a marcação de "rever"), `materia`, `pergunta`, `resposta`, `rever`, `figura` opcional.
