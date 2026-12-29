@@ -9,6 +9,7 @@ for c in d['cartoes']:
     if not c['pergunta'] or not c['resposta']: e.append(f"{c['id']}: vazio")
     for f in ([c['figura']] if c.get('figura') else [])+re.findall(r'\[\[(\w+)\]\]',c['resposta']):
         if f not in d['figuras']: e.append(f"{c['id']}: falta a figura {f}")
+    if 'RIPEAM' in c['pergunta']+c['resposta'] and not c.get('figura') and '[[' not in c['resposta']: e.append(f"{c['id']}: cartão de RIPEAM sem figura")
     if 'Macete:' not in c['resposta']: e.append(f"{c['id']}: sem macete")
 t=[g['ingles'].lower() for g in d['glossario']]
 e+=[f'termo repetido: {i}' for i in set(t) if t.count(i)>1]

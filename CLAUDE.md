@@ -9,6 +9,7 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - Pergunta em inglês tem resposta em inglês, com os termos traduzidos.
 - Todo cartão tem os termos em inglês, sempre, sem o usuário precisar pedir, e os termos novos vão para o glossário.
 - Cartão de manobra leva figura.
+- Todo cartão de RIPEAM leva figura, sempre, sem o usuário precisar pedir (luzes, marcas, sinais sonoros ou situação de manobra). O `verifica.py` acusa se faltar.
 - Conferir legislação no texto oficial.
 - Antes de montar a resposta, ver no edital de 2012 e na bibliografia atual da NORMAM-311 (repositório privado `materialdeestudo`, pasta `editais`) qual livro ou norma trata do assunto. Usar os termos dessa fonte e citá-la no cartão, em `<b>Fonte:</b>`.
 - Em cartão novo, procurar o assunto nas provas de 2006, 2008, 2011 e 2012 (`materialdeestudo`, `textos/prova-ANO.txt` e `provas/indice-por-tema.md`). Se caiu, pôr `<b>Já caiu:</b>` com ano, número da questão e o que a banca cobrou, em resumo, sem copiar o enunciado. Se não caiu, não pôr nada.
