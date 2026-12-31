@@ -78,7 +78,7 @@ article:not(.on) .res{display:none}
 .tb{overflow-x:auto;margin:0 0 14px}.r table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.35}
 .r th,.r td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}.r th{border-bottom:2px solid var(--c)}
 .r dl.nm{margin:0;display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:0}.r .nm dt,.r .nm dd{padding:7px 0;border-bottom:1px solid var(--line)}.r .nm dt{padding-right:14px;max-width:40vw}.r .nm dd{color:var(--ink)}
-.r details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--paper)}.r summary{padding:11px 14px;font-weight:600;cursor:pointer}.r details p{padding:0 14px 12px;margin:0}.r details ol{margin:0;padding:0 16px 10px 34px}.st+.st{margin-top:20px}.qp{margin-bottom:26px}.qp p,.op span{white-space:pre-line;overflow-wrap:anywhere}.r .op{list-style:none;margin:0 0 12px;padding:0}.r .op li{display:flex;gap:8px;margin:0 0 8px}.op b{flex:none;min-width:1.3em}.r .qp pre{overflow-x:auto;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;margin:0 0 12px}
+.r details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--paper)}.r summary{padding:11px 14px;font-weight:600;cursor:pointer}.r details p{padding:0 14px 12px;margin:0}.r details ol{margin:0;padding:0 16px 10px 34px}.st+.st{margin-top:20px}.st .ft a{color:inherit}.qp{margin-bottom:26px}.qp p,.op span{white-space:pre-line;overflow-wrap:anywhere}.r .op{list-style:none;margin:0 0 12px;padding:0}.r .op li{display:flex;gap:8px;margin:0 0 8px}.op b{flex:none;min-width:1.3em}.r .qp pre{overflow-x:auto;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;margin:0 0 12px}
 .ts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.lg{display:flex;flex-wrap:wrap;gap:8px}.lg button{text-align:left;padding:8px 16px;line-height:1.25}
 .r .ft{font-size:14.5px;color:var(--soft)}
 body.pdf{display:block;overflow:visible;height:auto;--bg:#fff;--ink:#111;--soft:#444;--line:#bbb;--paper:#fff;color-scheme:light;font-family:Inter,"Liberation Sans",Arial,sans-serif}
@@ -110,7 +110,7 @@ const M={
  comunicacoes:['Comunicações','#f5c400','#14171a'],
  gerais:['Conhecimentos gerais','#4a5055','#fff']};
 // Cartões e glossário vêm de cartoes.json; resumos e figuras, de resumos.json; a lista de PDFs, de pdf/lista.json
-let C=[],GL=[],F={},R=[],QS={},P=null;
+let C=[],GL=[],F={},R=[],QS={},CS={},P=null;
 const $=i=>document.getElementById(i),K='pratico-rever',esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),rico=s=>esc(s).replace(/&#60;(\/?)b&#62;/g,'<$1b>');
 let rev;try{rev=JSON.parse(localStorage.getItem(K))}catch{}
 if(!rev||typeof rev!='object')rev={};
@@ -181,6 +181,8 @@ function itens(){const q=sem(buscaR.trim()),l=ordem().filter(r=>(temaR=='todos'|
  ||(temaR=='hoje'&&!q?'<p>Nenhum resumo para revisar hoje. No fim de cada resumo, responda ao teste e marque se acertou: a data da próxima revisão é calculada sozinha.</p>':'<p>Nenhum resumo encontrado.</p>')}
 const fig=k=>F[k]?`<figure>${F[k]}</figure>`:'';
 const blocos=L=>L.map(([t,x])=>t=='p'?`<p>${rico(x)}</p>`:t=='fig'?fig(x):t=='tab'?`<div class="tb"><table><thead><tr>${x[0].map(c=>`<th>${rico(c)}</th>`).join('')}</tr></thead><tbody>${x.slice(1).map(l=>`<tr>${l.map(c=>`<td>${rico(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<${t}>${x.map(i=>`<li>${rico(i)}</li>`).join('')}</${t}>`).join('');
+// Caso real, com investigação oficial
+const casos=r=>{const l=(r.casos||[]).filter(([k])=>CS[k]);return !l.length?'':`<h3>${l.length>1?'Casos reais':'Caso real'}</h3>${l.map(([k,x])=>{const c=CS[k];return `<div class="st"><h4>${rico(c.nome)}</h4><p class="ft">${rico(c.onde)}</p><p><b>O que aconteceu:</b> ${rico(c.fatos)}</p><p><b>O que a investigação apontou:</b> ${rico(c.causa)}</p><p><b>Lição para este tema:</b> ${rico(x)}</p><p class="ft">Fonte: <a href="${esc(c.url)}" target="_blank" rel="noopener">${rico(c.fonte)}</a></p></div>`}).join('')}`};
 const sits=(r,pdf)=>!r.situacoes?.length?'':`<h3>Na prática</h3><p class="ft">Situações de estudo. Navios, portos e números são só exemplo. Decida o que faria antes de ver a solução.</p>${r.situacoes.map((s,i)=>`<div class="st">${r.situacoes.length>1?`<h4>Situação ${i+1}</h4>`:''}<p>${rico(s.texto)}</p><p><b>${rico(s.pergunta)}</b></p>${s.prova?`<p class="ft">Assunto que já caiu: ${rico(s.prova)}.</p>`:''}${pdf?'<div class="ln"></div>'.repeat(5):`<details><summary>Ver uma solução</summary><ol>${s.solucao.map(x=>`<li>${rico(x)}</li>`).join('')}</ol></details>`}</div>`).join('')}`;
 const LET='abcde',gab=q=>q.anulada?'<b>Questão anulada.</b>':`<b>Gabarito: letra ${q.gabarito}.</b>`;
 const geral=r=>`${r.jacaiu?`<p>${rico(r.jacaiu)}</p>`:''}${r.norma?`<p><b>Atenção, a norma mudou:</b> ${rico(r.norma)}</p>`:''}`;
@@ -199,6 +201,7 @@ ${r.pegadinhas.length?`<h3>Pegadinhas</h3><ul>${r.pegadinhas.map(x=>`<li>${rico(
 <h3>Em inglês</h3>${c[5]?`<p><b>Termos:</b> <span lang="en">${esc(c[5])}</span></p>`:''}${r.ingles.map(x=>`<p lang="en">${rico(x)}</p>`).join('')}
 ${provas(r,pdf)}
 ${sits(r,pdf)}
+${casos(r)}
 <h3>Teste-se</h3>${pdf?`${r.teste.map(([q],i)=>`<div class="qs"><p><b>${i+1}.</b> ${rico(q)}</p><div class="ln"></div><div class="ln"></div></div>`).join('')}`
 :`<p>Responda em voz alta e só depois toque para conferir.</p>${r.teste.map(([q,a])=>`<details><summary>${rico(q)}</summary><p>${rico(a)}</p></details>`).join('')}<div class="ts"><button data-rv="1">Acertei tudo</button><button data-rv="0">Errei alguma</button></div><p id="aviso2" role="status">${ag[r.id]?`Próxima revisão: ${vence(r.id)?'hoje':quando(faltam(r.id))}.`:'Marque o resultado para programar a próxima revisão.'}</p>`}
 <h3>Explique com as suas palavras</h3><p>Sem olhar, explique em um minuto: ${esc(r.titulo)}. Diga o que é, por que acontece e um exemplo seu, a bordo. Onde você travar é o ponto a reler.</p>${pdf?'<div class="ln"></div>'.repeat(5):''}
@@ -247,7 +250,7 @@ async function carrega(){
  }catch{$('estado').textContent=C.length?`${C.length} cartões, sem internet`:'Não consegui abrir os cartões. Conecte à internet e abra de novo.'}}
 let brutoR='';
 async function carregaR(){try{const r=await fetch('resumos.json',{cache:'no-cache'});if(!r.ok)throw 0;const t=await r.text();if(t==brutoR)return;
- const d=JSON.parse(t);R=d.resumos;F=d.figuras;QS=d.questoes||{};brutoR=t;
+ const d=JSON.parse(t);R=d.resumos;F=d.figuras;QS=d.questoes||{};CS=d.casos||{};brutoR=t;
  const q=new URLSearchParams(location.search).get('pdf');
  if(q){const l=ordem().filter(r=>q=='todos'||mat(r.id)==q||r.id==q),v=l.length>1;document.body.className='pdf';$('res').hidden=false;
   $('res').innerHTML=(v?`<div class="ind"><h2>Resumos do concurso de prático${M[q]?': '+M[q][0]:''}</h2>${Object.keys(M).filter(k=>l.some(r=>mat(r.id)==k)).map(k=>`<h3>${M[k][0]}</h3><ol>${l.filter(r=>mat(r.id)==k).map(r=>`<li>${esc(r.titulo)}</li>`).join('')}</ol>`).join('')}</div>`:'')+Object.keys(M).flatMap(k=>l.filter(r=>mat(r.id)==k)).map(r=>resumo(r,true)).join('');document.body.dataset.pronto=1;return}

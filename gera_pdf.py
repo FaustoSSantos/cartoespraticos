@@ -9,7 +9,7 @@ def marcas():
     m={}; grupo={}
     for x in r['resumos']:
         figs=x['figuras']+re.findall(r'\["fig", "(\w+)"\]',json.dumps([x['entenda'],x['aprofunde']]))
-        k=c[x['id']]; m[x['id']]=h([x,k['pergunta'],k.get('termos'),k['materia'],[r['figuras'][f] for f in figs],[r['questoes'][q] for q in x.get('questoes',[])]])
+        k=c[x['id']]; m[x['id']]=h([x,k['pergunta'],k.get('termos'),k['materia'],[r['figuras'][f] for f in figs],[r['questoes'][q] for q in x.get('questoes',[])]]+([[r['casos'][q[0]] for q in x['casos']]] if x.get('casos') else []))
         for g in (k['materia'],'todos'): grupo.setdefault(g,[]).append(x['id'])
     for g,l in grupo.items(): m[g]=h([m[i] for i in l])
     return m

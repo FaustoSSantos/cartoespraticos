@@ -26,6 +26,7 @@ for c in d['cartoes']:
     for q in r.get('questoes',[]):
         z=s['questoes'].get(q)
         if not z: e.append(f"{i}: questão {q} não está no banco")
+    e+=[f"{i}: caso {q[0]} incompleto ou fora do banco" for q in r.get('casos',[]) if q[0] not in s['casos'] or not q[1]]
     B=r['entenda']+[b for _,l in r['aprofunde'] for b in l]
     figs=r['figuras']+[b[1] for b in B if b[0]=='fig']
     e+=[f"{i}: falta a figura {f}" for f in figs if f not in s['figuras']]
@@ -35,6 +36,8 @@ for c in d['cartoes']:
     t=c['pergunta']+c['resposta']
     if 'RIPEAM' in t and not figs: e.append(f"{i}: resumo de RIPEAM sem figura")
     if re.search(r'marca de tope|perigo isolado|sina(l|is) (cardina|latera|especia)|balizamento|águas seguras|lampejo|\bbandeira|boia (de emergência|lateral|cardinal|encarnada|verde)|topmark|marking buoy',t,re.I) and not figs: e.append(f"{i}: resumo de sinal náutico sem figura")
+for k,z in s['casos'].items():
+    if not all(z.get(x) for x in ('nome','onde','fatos','causa','fonte')) or not z.get('url','').startswith('https://'): e.append(f'caso {k}: incompleto')
 for k,z in s['questoes'].items():
     if len(z['opcoes'])!=5 or not z['texto'] or not z['comentario'] or (z['gabarito'] not in list('abcde') and not z.get('anulada')): e.append(f'questão {k}: incompleta')
 t=[g['ingles'].lower() for g in d['glossario']]

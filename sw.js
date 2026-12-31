@@ -1,5 +1,5 @@
 // Internet primeiro; sem internet (ou lenta demais), a última cópia salva no aparelho.
-const COPIA='cartoes-v4';
+const COPIA='cartoes-v5';
 const BASE=['./','index.html','cartoes.json','resumos.json','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(COPIA).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('cartoes-')&&k!=COPIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
