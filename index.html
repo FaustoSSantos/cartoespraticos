@@ -52,11 +52,52 @@ footer button{border:2px solid var(--line)}
 #lista dl{margin:0;columns:2 340px;column-gap:28px}
 #lista dl div{break-inside:avoid;padding:9px 14px;border-bottom:1px solid var(--line)}
 dt{font-weight:700}dd{margin:0;color:var(--soft)}
+.a .tm{display:block;margin-top:12px;font-size:.88em;color:var(--soft)}
+.a .res{margin:18px auto 6px;background:var(--c);color:var(--t);border-color:transparent;padding:0 26px}
+article:not(.on) .res{display:none}
+#res{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:900px;margin:0 auto;padding:4px 16px 40px;-webkit-overflow-scrolling:touch}
+#res input[type=search]{width:100%;height:46px;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:8px}
+#res h2.m{font-size:17px;margin:20px 0 4px;padding:7px 14px;border-radius:10px;background:var(--c);color:var(--t)}
+.li{display:flex;width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--line);padding:10px 14px;gap:12px;justify-content:space-between;align-items:center}
+.li span{flex:none;font-size:14px;font-weight:400;color:var(--soft)}.li span.hj{color:var(--ink);font-weight:700}
+.bar{position:sticky;top:-4px;z-index:2;background:var(--bg);display:flex;gap:8px;padding:6px 0 8px;justify-content:space-between}
+.bar button,.ex button,.ts button,.lg button{border:2px solid var(--line)}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+#aviso{margin:0 0 8px;color:var(--soft);font-size:15px}
+.r{--k:var(--c);font-size:17px;line-height:1.5;overflow-wrap:break-word}
+.r header{padding:0;margin:0 0 14px;max-width:none}
+.r header small{display:inline-block;background:var(--c);color:var(--t);font-weight:600;font-size:14px;border-radius:8px;padding:3px 10px}
+.r h2{font-size:26px;line-height:1.15;margin:10px 0 0;text-wrap:balance}
+.r h3{font-size:19px;line-height:1.25;margin:28px 0 8px;padding-top:12px;border-top:3px solid var(--c)}
+.r h4{font-size:17px;margin:20px 0 6px}
+.r p{margin:0 0 10px}.r ul,.r ol{margin:0 0 12px;padding-left:24px}.r li{margin-bottom:5px}
+.r .pq{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:12px 16px}.r .pq p{margin:0}.r .pq p+p{margin-top:6px;color:var(--soft);font-size:15px}
+.r .es{background:var(--c);color:var(--t);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:18px}
+.r .mc{background:var(--paper);border:2px solid var(--c);border-radius:12px;padding:12px 16px;font-size:18px}
+.r figure{margin:14px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}.r figure svg{display:block;width:100%;height:auto;max-height:420px}
+.tb{overflow-x:auto;margin:0 0 14px}.r table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.35}
+.r th,.r td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}.r th{border-bottom:2px solid var(--c)}
+.r dl.nm{margin:0;display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:0}.r .nm dt,.r .nm dd{padding:7px 0;border-bottom:1px solid var(--line)}.r .nm dt{padding-right:14px;max-width:40vw}.r .nm dd{color:var(--ink)}
+.r details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--paper)}.r summary{padding:11px 14px;font-weight:600;cursor:pointer}.r details p{padding:0 14px 12px;margin:0}
+.ts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.lg{display:flex;flex-wrap:wrap;gap:8px}.lg button{text-align:left;padding:8px 16px;line-height:1.25}
+.r .ft{font-size:14.5px;color:var(--soft)}
+body.pdf{display:block;overflow:visible;height:auto;--bg:#fff;--ink:#111;--soft:#444;--line:#bbb;--paper:#fff;color-scheme:light;font-family:Inter,"Liberation Sans",Arial,sans-serif}
+body.pdf>header,body.pdf>main,body.pdf>footer,body.pdf>#glo{display:none!important}
+body.pdf #res{padding:0;max-width:none;overflow:visible}
+body.pdf .r{font-size:11pt;line-height:1.42}body.pdf .r+.r,body.pdf .ind+.r{break-before:page}
+body.pdf .r h2{font-size:19pt}body.pdf .r h3{font-size:13pt;margin-top:16pt;padding-top:6pt;break-after:avoid}body.pdf .r h4{font-size:11.5pt;margin:11pt 0 3pt;break-after:avoid}
+body.pdf .r .es,body.pdf .r .mc{font-size:12pt}body.pdf .r .es{background:#fff;color:#111;border:2.5px solid var(--c)}
+body.pdf .r table{font-size:10pt}body.pdf .r tr,body.pdf .r figure,body.pdf .r .es,body.pdf .r .mc,body.pdf .r .pq,body.pdf .r li,body.pdf .nm dt,body.pdf .nm dd{break-inside:avoid}
+body.pdf .r figure svg{max-height:75mm}body.pdf .r p{orphans:3;widows:3}body.pdf .tb{overflow:visible}
+body.pdf .r .ft{font-size:9.5pt}body.pdf .r small,body.pdf .r .pq p+p{font-size:9.5pt}
+body.pdf .ln{border-bottom:1px solid #999;height:8mm;margin:0 0 2mm}body.pdf .qs{break-inside:avoid;margin-bottom:4mm}body.pdf .rp{font-size:10pt}
+body.pdf .ind h2{font-size:22pt}body.pdf .ind h3{font-size:13pt;margin:12pt 0 3pt}body.pdf .ind ol{columns:2;font-size:10.5pt;margin:0;padding-left:20pt}
 </style></head><body>
 <header><h1>Cartões do concurso de prático</h1><p id="estado" role="status">Abrindo os cartões</p><div class="row" id="temas" role="group" aria-label="Filtrar cartões"></div>
-<div class="row" role="group" aria-label="Opções"><button id="glb" aria-pressed="false">Glossário</button><button id="mix">Embaralhar</button><button id="all" aria-pressed="false">Respostas à vista</button></div></header>
+<div class="row" role="group" aria-label="Opções"><button id="glb" aria-pressed="false">Glossário</button><button id="reb" aria-pressed="false">Resumos</button><button id="mix">Embaralhar</button><button id="all" aria-pressed="false">Respostas à vista</button></div></header>
 <main id="deck" tabindex="0" aria-label="Cartões, passe para o lado"></main>
 <section id="glo" hidden aria-label="Glossário inglês e português"><input id="busca" type="search" placeholder="Buscar em inglês ou português" aria-label="Buscar termo"><div id="lista"></div></section>
+<section id="res" hidden aria-label="Resumos de estudo" tabindex="-1"></section>
 <footer><button id="prev" aria-label="Cartão anterior">←</button><span id="pos" aria-live="polite"></span><button id="next" aria-label="Próximo cartão">→</button><button id="mark" aria-pressed="false">Rever</button></footer>
 <script>{
 // Matérias do concurso: nome, cor do cartão, cor do texto. O filtro só mostra as que já têm cartões.
@@ -68,9 +109,9 @@ const M={
  meteo:['Meteorologia','#6a3aa2','#fff'],
  comunicacoes:['Comunicações','#f5c400','#14171a'],
  gerais:['Conhecimentos gerais','#4a5055','#fff']};
-// Cartões, glossário e figuras vêm de cartoes.json
-let C=[],GL=[],F={};
-const $=i=>document.getElementById(i),K='pratico-rever',esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+// Cartões e glossário vêm de cartoes.json; resumos e figuras, de resumos.json; a lista de PDFs, de pdf/lista.json
+let C=[],GL=[],F={},R=[],P=null;
+const $=i=>document.getElementById(i),K='pratico-rever',esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),rico=s=>esc(s).replace(/&#60;(\/?)b&#62;/g,'<$1b>');
 let rev;try{rev=JSON.parse(localStorage.getItem(K))}catch{}
 if(!rev||typeof rev!='object')rev={};
 const isRev=c=>rev[c[0]]??!!c[4];
@@ -82,7 +123,7 @@ function chips(){
  $('temas').innerHTML=[['todos',`Todos ${C.length}`],...Object.keys(M).filter(n).map(t=>[t,`${M[t][0]} ${n(t)}`]),['rever',`Para rever ${C.filter(isRev).length}`]]
  .map(([t,l])=>`<button data-t="${t}" aria-pressed="${t==tema}" ${M[t]?`style="--c:${M[t][1]};--t:${M[t][2]}"`:''}>${M[t]?'<i></i>':''}${l}</button>`).join('')}
 function draw(){
- deck.innerHTML=list.map(c=>{const m=M[c[1]];return `<article class="${all?'on':''} ${c[5]?'fig':c[3].length>160?'long':''} ${c[3].length>620?'big':''}" style="--c:${m[1]};--t:${m[2]}"><div class="q"><div class="holes"></div><small>${m[0]}</small><p>${esc(c[2])}</p></div><div class="a"><button class="show">Ver resposta</button>${c[5]?F[c[5]]:''}<p>${esc(c[3]).replace(/&#60;(\/?)b&#62;/g,'<$1b>').replace(/\|?\[\[(\w+)\]\]\|?/g,(_,k)=>F[k]).replace(/\|/g,'<br>')}</p></div></article>`}).join('')||'<p class="none">Nenhum cartão marcado para rever. Toque em "Rever" num cartão para ele aparecer aqui.</p>';
+ deck.innerHTML=list.map(c=>{const m=M[c[1]];return `<article data-id="${c[0]}" class="${all?'on':''} long ${c[3].length>420?'big':''}" style="--c:${m[1]};--t:${m[2]}"><div class="q"><div class="holes"></div><small>${m[0]}</small><p>${esc(c[2])}</p></div><div class="a"><button class="show">Ver resposta</button><p>${rico(c[3]).replace(/\|/g,'<br><br>')}${c[5]?`<span class="tm"><b>Em inglês:</b> <span lang="en">${esc(c[5])}</span></span>`:''}</p><button class="res">Ver resumo</button></div></article>`}).join('')||'<p class="none">Nenhum cartão marcado para rever. Toque em "Rever" num cartão para ele aparecer aqui.</p>';
  deck.scrollTo({left:0,behavior:'instant'});idx=0;info()}
 function pick(){list=C.filter(c=>tema=='todos'||(tema=='rever'?isRev(c):c[1]==tema));chips();draw()}
 function info(){
@@ -94,13 +135,14 @@ function go(i){const a=cards()[i];if(a)deck.scrollTo({left:a.offsetLeft-(deck.cl
 deck.addEventListener('scroll',()=>{const a=cards();if(!a.length)return;
  const s=a.length>1?a[1].offsetLeft-a[0].offsetLeft:1,i=Math.max(0,Math.min(a.length-1,Math.round(deck.scrollLeft/s)));
  if(i!=idx){if(!all)a[idx]?.classList.remove('on');idx=i;info()}},{passive:true});
-deck.addEventListener('click',e=>{const a=e.target.closest('article');if(!a)return;const i=[...cards()].indexOf(a);if(i!=idx)go(i);else a.classList.toggle('on')});
+deck.addEventListener('click',e=>{const a=e.target.closest('article');if(!a)return;if(e.target.closest('.res')){abre(a.dataset.id,'cartao');return}
+ const i=[...cards()].indexOf(a);if(i!=idx)go(i);else a.classList.toggle('on')});
 $('temas').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tema=b.dataset.t;pick()}});
 $('mix').onclick=()=>{for(let i=list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}draw()};
 $('all').onclick=()=>{all=!all;$('all').setAttribute('aria-pressed',all);cards().forEach(a=>a.classList.toggle('on',all))};
 $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
 $('mark').onclick=()=>{const c=list[idx];rev[c[0]]=!isRev(c);try{localStorage.setItem(K,JSON.stringify(rev))}catch{}chips();info()};
-addEventListener('keydown',e=>{if(deck.hidden)return;if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go(idx+(e.key=='ArrowRight'?1:-1))}
+addEventListener('keydown',e=>{if(deck.hidden)return;if(tela=='cartoes'&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();go(idx+(e.key=='ArrowRight'?1:-1))}
  else if(e.key==' '&&!e.target.closest('button')){e.preventDefault();cards()[idx]?.classList.toggle('on')}});
 addEventListener('resize',()=>{const a=cards()[idx];if(a)deck.scrollTo({left:a.offsetLeft-(deck.clientWidth-a.offsetWidth)/2-deck.offsetLeft,behavior:'instant'})});
 const sem=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -109,8 +151,75 @@ function gloss(){
  $('lista').innerHTML=Object.keys(M).map(k=>{const r=g.filter(t=>t[0]==k).sort((a,b)=>a[1].localeCompare(b[1]));
  return r.length?`<h2 style="--c:${M[k][1]};--t:${M[k][2]}">${M[k][0]}</h2><dl>${r.map(t=>`<div><dt lang="en">${esc(t[1])}</dt><dd>${esc(t[2])}</dd></div>`).join('')}</dl>`:''}).join('')||'<p>Esse termo ainda não está no glossário.</p>'}
 $('busca').addEventListener('input',gloss);
-$('glb').onclick=()=>{const on=$('glo').hidden;$('glo').hidden=!on;for(const e of [deck,$('temas'),$('mix'),$('all'),document.querySelector('footer')])e.hidden=on;
- $('glb').setAttribute('aria-pressed',on);$('glb').textContent=on?'Voltar aos cartões':'Glossário';if(on)gloss();else go(idx)};
+// Telas: cartões, glossário e resumos
+let tela='cartoes';
+function vai(t){tela=t;const c=t=='cartoes';$('glo').hidden=t!='glo';$('res').hidden=t!='res';
+ for(const e of [deck,$('temas'),$('mix'),$('all'),document.querySelector('footer')])e.hidden=!c;
+ for(const [b,n,x] of [['glb','glo','Glossário'],['reb','res','Resumos']]){$(b).setAttribute('aria-pressed',t==n);$(b).textContent=t==n?'Voltar aos cartões':x}
+ if(t=='glo')gloss();if(c){const a=cards()[idx];if(a)deck.scrollTo({left:a.offsetLeft-(deck.clientWidth-a.offsetWidth)/2-deck.offsetLeft,behavior:'instant'})}}
+$('glb').onclick=()=>vai(tela=='glo'?'cartoes':'glo');
+$('reb').onclick=()=>{if(tela=='res')return vai('cartoes');vai('res');volta='lista';listaR();$('res').scrollTop=0};
+// Revisão espaçada: cada acerto afasta a próxima data; um erro traz o resumo de volta amanhã
+const KR='pratico-revisao',PASSO=[1,3,7,16,35,90],dia=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
+let ag;try{ag=JSON.parse(localStorage.getItem(KR))}catch{}if(!ag||typeof ag!='object')ag={};
+const vence=id=>ag[id]&&ag[id].d<=dia(0),faltam=id=>Math.round((Date.parse(ag[id].d)-Date.parse(dia(0)))/864e5);
+function marcaR(id,ok){const n=ok?Math.min((ag[id]?.n??-1)+1,PASSO.length-1):0;ag[id]={n,d:dia(PASSO[n])};try{localStorage.setItem(KR,JSON.stringify(ag))}catch{}return PASSO[n]}
+const quando=n=>n==1?'amanhã':`em ${n} dias`;
+const mat=id=>C.find(c=>c[0]==id)?.[1]??'gerais',cor=id=>{const m=M[mat(id)];return `--c:${m[1]};--t:${m[2]}`};
+let temaR='todos',buscaR='',aberto=null,volta='lista',topo=0;
+const ordem=()=>C.map(c=>R.find(r=>r.id==c[0])).filter(Boolean);
+function listaR(){aberto=null;
+ if(!R.length){$('res').innerHTML='<p>Os resumos ainda não foram baixados. Conecte à internet e abra o aplicativo de novo.</p>';return}
+ const hj=R.filter(r=>vence(r.id)).length,n=t=>R.filter(r=>mat(r.id)==t).length;
+ $('res').innerHTML=`<input type="search" id="buscar" placeholder="Buscar nos resumos" aria-label="Buscar nos resumos" value="${esc(buscaR)}">
+<div class="row" role="group" aria-label="Filtrar resumos">${[['todos',`Todos ${R.length}`],['hoje',`Revisar hoje ${hj}`],...Object.keys(M).filter(n).map(t=>[t,`${M[t][0]} ${n(t)}`])].map(([t,l])=>`<button data-tr="${t}" aria-pressed="${t==temaR}" ${M[t]?`style="--c:${M[t][1]};--t:${M[t][2]}"`:''}>${M[t]?'<i></i>':''}${l}</button>`).join('')}</div>
+<div class="ex"><button data-pdf="${M[temaR]?temaR:'todos'}">${M[temaR]?`PDF de ${M[temaR][0]}`:'PDF com todos os resumos'}</button></div><p id="aviso" role="status"></p><div id="rl"></div>`;
+ itens();$('buscar').addEventListener('input',e=>{buscaR=e.target.value;itens()})}
+const limpo=r=>r.busca??=sem((r.titulo+' '+JSON.stringify([r.essencia,r.entenda,r.aprofunde,r.numeros,r.pegadinhas,r.ingles,r.macete])).replace(/<[^>]+>/g,''));
+function itens(){const q=sem(buscaR.trim()),l=ordem().filter(r=>(temaR=='todos'||(temaR=='hoje'?vence(r.id):mat(r.id)==temaR))&&(!q||limpo(r).includes(q)));
+ $('rl').innerHTML=Object.keys(M).map(k=>{const g=l.filter(r=>mat(r.id)==k);return g.length?`<h2 class="m" style="--c:${M[k][1]};--t:${M[k][2]}">${M[k][0]}</h2>${g.map(r=>`<button class="li" data-ab="${r.id}">${esc(r.titulo)}${ag[r.id]?`<span class="${vence(r.id)?'hj':''}">${vence(r.id)?'revisar hoje':quando(faltam(r.id))}</span>`:''}</button>`).join('')}`:''}).join('')
+ ||(temaR=='hoje'&&!q?'<p>Nenhum resumo para revisar hoje. No fim de cada resumo, responda ao teste e marque se acertou: a data da próxima revisão é calculada sozinha.</p>':'<p>Nenhum resumo encontrado.</p>')}
+const fig=k=>F[k]?`<figure>${F[k]}</figure>`:'';
+const blocos=L=>L.map(([t,x])=>t=='p'?`<p>${rico(x)}</p>`:t=='fig'?fig(x):t=='tab'?`<div class="tb"><table><thead><tr>${x[0].map(c=>`<th>${rico(c)}</th>`).join('')}</tr></thead><tbody>${x.slice(1).map(l=>`<tr>${l.map(c=>`<td>${rico(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<${t}>${x.map(i=>`<li>${rico(i)}</li>`).join('')}</${t}>`).join('');
+// Um resumo inteiro. pdf=true: versão para papel, com linhas para responder e gabarito no fim
+function resumo(r,pdf){const c=C.find(c=>c[0]==r.id);return `<div class="r" style="${cor(r.id)}"><header><small>${M[mat(r.id)][0]}</small><h2>${esc(r.titulo)}</h2></header>
+<div class="pq"><p><b>Antes de ler:</b> ${esc(c[2])}</p><p>Responda de cabeça primeiro, mesmo sem ter certeza. Errar antes de ler ajuda a fixar.</p></div>
+<div class="es">${rico(r.essencia)}</div>${r.figuras.map(fig).join('')}
+${r.entenda.length?`<h3>Entenda</h3>${blocos(r.entenda)}`:''}
+${r.aprofunde.length?`<h3>Aprofunde</h3>${r.aprofunde.map(([t,b])=>`<h4>${rico(t)}</h4>${blocos(b)}`).join('')}`:''}
+${r.numeros.length?`<h3>Para gravar</h3><dl class="nm">${r.numeros.map(([a,b])=>`<dt>${rico(a)}</dt><dd>${rico(b)}</dd>`).join('')}</dl>`:''}
+${r.pegadinhas.length?`<h3>Pegadinhas</h3><ul>${r.pegadinhas.map(x=>`<li>${rico(x)}</li>`).join('')}</ul>`:''}
+<h3>Macete</h3><div class="mc">${rico(r.macete)}</div>
+<h3>Em inglês</h3>${c[5]?`<p><b>Termos:</b> <span lang="en">${esc(c[5])}</span></p>`:''}${r.ingles.map(x=>`<p lang="en">${rico(x)}</p>`).join('')}
+${r.jacaiu||r.norma?`<h3>O que já caiu</h3>${r.jacaiu?`<p>${rico(r.jacaiu)}</p>`:''}${r.norma?`<p><b>Atenção, a norma mudou:</b> ${rico(r.norma)}</p>`:''}`:''}
+<h3>Teste-se</h3>${pdf?`${r.teste.map(([q],i)=>`<div class="qs"><p><b>${i+1}.</b> ${rico(q)}</p><div class="ln"></div><div class="ln"></div></div>`).join('')}`
+:`<p>Responda em voz alta e só depois toque para conferir.</p>${r.teste.map(([q,a])=>`<details><summary>${rico(q)}</summary><p>${rico(a)}</p></details>`).join('')}<div class="ts"><button data-rv="1">Acertei tudo</button><button data-rv="0">Errei alguma</button></div><p id="aviso2" role="status">${ag[r.id]?`Próxima revisão: ${vence(r.id)?'hoje':quando(faltam(r.id))}.`:'Marque o resultado para programar a próxima revisão.'}</p>`}
+<h3>Explique com as suas palavras</h3><p>Sem olhar, explique em um minuto: ${esc(r.titulo)}. Diga o que é, por que acontece e um exemplo seu, a bordo. Onde você travar é o ponto a reler.</p>${pdf?'<div class="ln"></div>'.repeat(5):''}
+<h3>Ligue com</h3>${pdf?`<p>${r.ligue.map(i=>esc(R.find(x=>x.id==i)?.titulo??'')).join('; ')}.</p>`:`<div class="lg">${r.ligue.map(i=>{const x=R.find(x=>x.id==i);return x?`<button data-ab="${i}">${esc(x.titulo)}</button>`:''}).join('')}</div>`}
+${pdf?`<h3>Gabarito do teste</h3><div class="rp">${r.teste.map(([,a],i)=>`<p><b>${i+1}.</b> ${rico(a)}</p>`).join('')}</div>`:''}
+<h3>Fonte</h3><p class="ft">${rico(r.fonte)}</p></div>`}
+function abre(id,de){const r=R.find(r=>r.id==id);if(tela!='res')vai('res');if(!r){listaR();return}
+ if(!aberto)topo=$('res').scrollTop;if(de)volta=de;aberto=id;
+ $('res').innerHTML=`<div class="bar"><button id="vr">${volta=='cartao'?'← Cartão':'← Resumos'}</button><button data-pdf="${id}">Exportar PDF</button></div><p id="aviso" role="status"></p>${resumo(r)}`;$('res').scrollTop=0}
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id=='vr'){if(volta=='cartao')vai('cartoes');else{listaR();$('res').scrollTop=topo}}
+ else if(b.dataset.tr){temaR=b.dataset.tr;listaR()}
+ else if(b.dataset.ab)abre(b.dataset.ab,aberto?null:'lista');
+ else if(b.dataset.rv)$('aviso2').textContent=`Anotado. Próxima revisão: ${quando(marcaR(aberto,b.dataset.rv=='1'))}.`;
+ else if(b.dataset.pdf)pdf(b)});
+// PDF: vem pronto da pasta pdf. No iPhone abre a folha de compartilhar (imprimir, salvar em Arquivos); no computador, baixa.
+let pronto=null;
+async function pdf(b){const k=b.dataset.pdf,av=$('aviso'),txt=b.dataset.txt??=b.textContent;
+ try{
+  if(pronto?.k!=k){b.disabled=true;b.textContent='Preparando o PDF';av.textContent='';
+   const q=await fetch(`pdf/${k}.pdf`);if(!q.ok||!/pdf/.test(q.headers.get('content-type')))throw 0;
+   const nome=M[k]?`Resumos - ${M[k][0]}`:k=='todos'?'Resumos - todos':'Resumo - '+R.find(r=>r.id==k).titulo;
+   pronto={k,f:new File([await q.blob()],nome.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.pdf',{type:'application/pdf'})}}
+  b.disabled=false;b.textContent=txt;const f=pronto.f;
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){
+   try{await navigator.share({files:[f]})}catch(x){if(x.name=='NotAllowedError'){b.textContent='Abrir o PDF';av.textContent='PDF pronto. Toque de novo para imprimir ou salvar.'}}
+  }else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);av.textContent='PDF baixado.'}
+ }catch{b.disabled=false;b.textContent=txt;av.textContent='Não consegui baixar este PDF. Confira a internet e tente de novo.'}}
 // Dados: tenta a internet; sem ela, o service worker devolve a última cópia salva.
 let bruto='';
 async function carrega(){
@@ -119,13 +228,22 @@ async function carrega(){
   const t=await r.text(),fora=r.headers.get('x-copia-salva')=='1';
   if(t!=bruto){
    const d=JSON.parse(t),id=list[idx]?.[0],antes=C.length;
-   C=d.cartoes.map(c=>[c.id,c.materia,c.pergunta,c.resposta,c.rever,c.figura]);
-   GL=d.glossario.map(g=>[g.materia,g.ingles,g.portugues]);F=d.figuras;bruto=t;
+   C=d.cartoes.map(c=>[c.id,c.materia,c.pergunta,c.resposta,c.rever,c.termos]);
+   GL=d.glossario.map(g=>[g.materia,g.ingles,g.portugues]);bruto=t;
    pick();const n=list.findIndex(c=>c[0]==id);
    if(n>0&&!deck.hidden){const a=cards()[n];deck.scrollTo({left:a.offsetLeft-(deck.clientWidth-a.offsetWidth)/2-deck.offsetLeft,behavior:'instant'})}
    if(!$('glo').hidden)gloss()}
   $('estado').textContent=fora?`${C.length} cartões salvos no aparelho, sem internet`:`${C.length} cartões, atualizados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+  carregaR();
  }catch{$('estado').textContent=C.length?`${C.length} cartões, sem internet`:'Não consegui abrir os cartões. Conecte à internet e abra de novo.'}}
+let brutoR='';
+async function carregaR(){try{const r=await fetch('resumos.json',{cache:'no-cache'});if(!r.ok)throw 0;const t=await r.text();if(t==brutoR)return;
+ const d=JSON.parse(t);R=d.resumos;F=d.figuras;brutoR=t;
+ const q=new URLSearchParams(location.search).get('pdf');
+ if(q){const l=ordem().filter(r=>q=='todos'||mat(r.id)==q||r.id==q),v=l.length>1;document.body.className='pdf';$('res').hidden=false;
+  $('res').innerHTML=(v?`<div class="ind"><h2>Resumos do concurso de prático${M[q]?': '+M[q][0]:''}</h2>${Object.keys(M).filter(k=>l.some(r=>mat(r.id)==k)).map(k=>`<h3>${M[k][0]}</h3><ol>${l.filter(r=>mat(r.id)==k).map(r=>`<li>${esc(r.titulo)}</li>`).join('')}</ol>`).join('')}</div>`:'')+Object.keys(M).flatMap(k=>l.filter(r=>mat(r.id)==k)).map(r=>resumo(r,true)).join('');document.body.dataset.pronto=1;return}
+ if(tela=='res'&&!aberto)listaR();
+}catch{}}
 carrega();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carrega()});
 addEventListener('online',carrega);

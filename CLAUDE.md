@@ -1,6 +1,6 @@
 # Como atualizar os cartões
 
-O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acrescentar cartões, edite só `cartoes.json`, rode `python3 verifica.py`, faça commit e push na `main`. O celular baixa a novidade ao abrir o aplicativo com internet.
+O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acrescentar cartões, edite `cartoes.json` (o cartão) e `resumos.json` (o resumo dele, obrigatório), rode `python3 gera_pdf.py` e depois `python3 verifica.py`, faça commit e push na `main`. O celular baixa a novidade ao abrir o aplicativo com internet.
 
 ## Regras do bate-bola
 - Uma pergunta de cada vez, sem dica, no estilo da prova. Uma em cada cinco em inglês.
@@ -8,19 +8,27 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - Não acrescentar perguntas por conta própria.
 - Pergunta em inglês tem resposta em inglês, com os termos traduzidos.
 - Todo cartão tem os termos em inglês, sempre, sem o usuário precisar pedir, e os termos novos vão para o glossário.
-- Cartão de manobra leva figura.
-- Todo cartão de RIPEAM leva figura, sempre, sem o usuário precisar pedir (luzes, marcas, sinais sonoros ou situação de manobra). O `verifica.py` acusa se faltar.
-- Todo cartão que envolve sinais náuticos leva a ilustração desses sinais, sempre: boias e balizas (cores, forma, marca de tope), ritmo e cor das luzes, marcas de dia e bandeiras. Se o texto cita mais de um sinal, ilustrar todos os que o cartão ensina, com `[[chave]]` junto do trecho. O `verifica.py` acusa se o cartão não tiver nenhuma figura.
+- As figuras ficam só no resumo. A resposta do cartão é só texto.
+- Resumo de manobra leva figura.
+- Todo resumo de RIPEAM leva figura, sempre, sem o usuário precisar pedir (luzes, marcas, sinais sonoros ou situação de manobra). O `verifica.py` acusa se faltar.
+- Todo resumo que envolve sinais náuticos leva a ilustração desses sinais, sempre: boias e balizas (cores, forma, marca de tope), ritmo e cor das luzes, marcas de dia e bandeiras. Se o texto cita mais de um sinal, ilustrar todos os que o resumo ensina, com `["fig","chave"]` junto do trecho. O `verifica.py` acusa se o resumo não tiver nenhuma figura.
 - Conferir legislação no texto oficial.
 - A referência principal é a NORMAM-311/DPC em vigor (repositório privado `materialdeestudo`: `textos/normam-311.txt` e `editais/bibliografia-normam-311.md`). Toda pergunta sai do programa (Anexo 2-A) e da bibliografia (Anexo 2-B) dela. O edital de 2012 serve só como histórico.
-- Antes de montar a resposta, ver nessa bibliografia qual livro ou norma trata do assunto. Usar os termos dessa fonte e citá-la no cartão, em `<b>Fonte:</b>`.
-- Em cartão novo, procurar o assunto nas provas de 2006, 2008, 2011 e 2012 (`materialdeestudo`, `textos/prova-ANO.txt` e `provas/indice-por-tema.md`). Se caiu, pôr `<b>Já caiu:</b>` com ano, número da questão e o que a banca cobrou, em resumo, sem copiar o enunciado. Se não caiu, não pôr nada.
-- Gabarito antigo não é prova de que a resposta vale hoje. Se a questão depende de norma, conferir na norma em vigor e, se mudou o número ou o conteúdo, pôr `<b>Atenção, a norma mudou:</b>`.
+- Antes de montar a resposta, ver nessa bibliografia qual livro ou norma trata do assunto. Usar os termos dessa fonte e citá-la no resumo, em `fonte`. Não citar como consultada uma obra que não está no repositório: dizer que falta conferir.
+- Em cartão novo, procurar o assunto nas provas de 2006, 2008, 2011 e 2012 (`materialdeestudo`, `textos/prova-ANO.txt` e `provas/indice-por-tema.md`). Se caiu, preencher `jacaiu` no resumo com ano, número da questão e o que a banca cobrou, em resumo, sem copiar o enunciado. Se não caiu, não pôr nada.
+- Gabarito antigo não é prova de que a resposta vale hoje. Se a questão depende de norma, conferir na norma em vigor e, se mudou o número ou o conteúdo, preencher `norma` no resumo.
+
+## Cartão e resumo
+- **Resposta do cartão:** só o que a banca espera que o candidato escreva numa prova dissertativa. Texto corrido, linguagem técnica, em geral de 60 a 130 palavras, sem figura, macete, pegadinha nem histórico. Pergunta em inglês, resposta em inglês.
+- **Resumo:** o material denso, com as figuras. Mais informação que a resposta, sempre fiel à bibliografia da NORMAM-311.
+- **Técnicas usadas no resumo, manter todas:** pergunta antes de ler (pré-teste), ideia central em destaque, o porquê de cada coisa, tabela de comparação, conta resolvida, figura junto do texto, números para gravar, macete, teste com resposta escondida, explicar com as próprias palavras, ligação com outros resumos e revisão espaçada (1, 3, 7, 16, 35 e 90 dias).
 
 ## Formato
-- Cartão: `id` fixo (não mudar, guarda a marcação de "rever"), `materia`, `pergunta`, `resposta`, `rever`, `figura` opcional.
+- `cartoes.json`: `cartoes` e `glossario`. Cartão: `id` fixo (não mudar, guarda a marcação de "rever" e a data de revisão), `materia`, `pergunta`, `resposta`, `rever`, `termos` (termos em inglês, separados por ponto e vírgula, mostrados em letra menor abaixo da resposta).
 - Matérias: `manobra`, `navegacao`, `legislacao`, `arte`, `meteo`, `comunicacoes`, `gerais`.
-- Na resposta: `<b>` para negrito, `|` para quebrar a linha, `[[chave]]` para pôr uma figura no meio.
-- Ordem: nome certo e enunciado, por quê, pegadinha, inglês, macete. Todo cartão tem macete.
-- Figuras: SVG com `viewBox` de 460 por 290, `currentColor` nos traços e nos textos neutros, `aria-label` descrevendo. Toda letra ou sigla que aparece na figura é explicada no texto do cartão ou na legenda.
+- Na resposta: `|` separa parágrafos.
+- `resumos.json`: `resumos` e `figuras`. Resumo, com o mesmo `id` do cartão: `titulo`, `essencia`, `figuras` (chaves), `entenda` (blocos), `aprofunde` (lista de `[subtítulo, blocos]`), `numeros` (`[número, significado]`), `pegadinhas`, `macete` (obrigatório), `ingles` (textos em inglês), `jacaiu`, `norma`, `teste` (`[pergunta, resposta]`, pelo menos 2), `ligue` (ids), `fonte` (obrigatória).
+- Blocos: `["p",texto]`, `["ul",[itens]]`, `["ol",[itens]]`, `["tab",[linhas]]` (a primeira linha é o cabeçalho), `["fig",chave]`. Negrito com `<b>`.
+- Figuras: SVG com `viewBox` de 460 por 290, `currentColor` nos traços e nos textos neutros, `aria-label` descrevendo. Toda letra ou sigla que aparece na figura é explicada no resumo ou na legenda.
 - Todo termo novo em inglês entra também em `glossario`.
+- `pdf/`: um PDF por resumo, um por matéria e um com todos. Não editar à mão: `python3 gera_pdf.py` refaz só o que mudou (precisa do Playwright com Chrome). Se mudar o desenho do PDF no `index.html`, aumentar `VERSAO` no `gera_pdf.py`.
