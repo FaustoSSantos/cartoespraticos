@@ -103,7 +103,7 @@
 {"materia": "navegacao", "ingles": "lateral mark", "portugues": "sinal lateral"},
 {"materia": "navegacao", "ingles": "can buoy", "portugues": "boia cilíndrica"},
 {"materia": "navegacao", "ingles": "conical buoy", "portugues": "boia cônica"},
-{"materia": "manobra", "ingles": "rate of turn", "portugues": "velocidade de guinada"},
+{"materia": "manobra", "ingles": "rate of turn", "portugues": "razão de guinada (velocidade de guinada): quantos graus a proa muda por minuto"},
 {"materia": "manobra", "ingles": "cross-flow", "portugues": "fluxo transversal"},
 {"materia": "manobra", "ingles": "yaw damping", "portugues": "amortecimento da guinada"},
 {"materia": "manobra", "ingles": "added mass", "portugues": "massa adicional"},
