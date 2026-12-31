@@ -21,13 +21,16 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 ## Cartão e resumo
 - **Resposta do cartão:** só o que a banca espera que o candidato escreva numa prova dissertativa. Texto corrido, linguagem técnica, em geral de 60 a 130 palavras, sem figura, macete, pegadinha nem histórico. Pergunta em inglês, resposta em inglês.
 - **Resumo:** o material denso, com as figuras. Mais informação que a resposta, sempre fiel à bibliografia da NORMAM-311.
-- **Técnicas usadas no resumo, manter todas:** pergunta antes de ler (pré-teste), ideia central em destaque, o porquê de cada coisa, tabela de comparação, conta resolvida, figura junto do texto, números para gravar, macete, teste com resposta escondida, explicar com as próprias palavras, ligação com outros resumos e revisão espaçada (1, 3, 7, 16, 35 e 90 dias).
+- **Técnicas usadas no resumo, manter todas:** pergunta antes de ler (pré-teste), ideia central em destaque, o porquê de cada coisa, tabela de comparação, conta resolvida, situação prática, figura junto do texto, números para gravar, macete, teste com resposta escondida, explicar com as próprias palavras, ligação com outros resumos e revisão espaçada (1, 3, 7, 16, 35 e 90 dias).
+
+- **Situações práticas (obrigatórias, seção "Na prática"):** pelo menos uma por resumo, no estilo "você está conduzindo um navio, acontece isto: o que você faz?". Dar navio, vento, corrente, rebocadores ou o que importar; pedir uma decisão, e não uma definição; resolver em passos, com o porquê e a conta conferida. Partir das provas (preencher `prova` com ano e questão, sem copiar o enunciado) ou da bibliografia. Número de porto real, só se estiver em fonte oficial. Situação de cartão em inglês é em inglês. As situações não entram na resposta do cartão.
+- As provas de 2006, 2008, 2011 e 2012 são objetivas, de múltipla escolha. A NORMAM-311 não fixa o formato: quem define é o edital.
 
 ## Formato
 - `cartoes.json`: `cartoes` e `glossario`. Cartão: `id` fixo (não mudar, guarda a marcação de "rever" e a data de revisão), `materia`, `pergunta`, `resposta`, `rever`, `termos` (termos em inglês, separados por ponto e vírgula, mostrados em letra menor abaixo da resposta).
 - Matérias: `manobra`, `navegacao`, `legislacao`, `arte`, `meteo`, `comunicacoes`, `gerais`.
 - Na resposta: `|` separa parágrafos.
-- `resumos.json`: `resumos` e `figuras`. Resumo, com o mesmo `id` do cartão: `titulo`, `essencia`, `figuras` (chaves), `entenda` (blocos), `aprofunde` (lista de `[subtítulo, blocos]`), `numeros` (`[número, significado]`), `pegadinhas`, `macete` (obrigatório), `ingles` (textos em inglês), `jacaiu`, `norma`, `teste` (`[pergunta, resposta]`, pelo menos 2), `ligue` (ids), `fonte` (obrigatória).
+- `resumos.json`: `resumos` e `figuras`. Resumo, com o mesmo `id` do cartão: `titulo`, `essencia`, `figuras` (chaves), `entenda` (blocos), `aprofunde` (lista de `[subtítulo, blocos]`), `numeros` (`[número, significado]`), `pegadinhas`, `macete` (obrigatório), `ingles` (textos em inglês), `jacaiu`, `norma`, `situacoes` (lista de `texto`, `pergunta`, `solucao` em passos e `prova`, que pode ficar vazia), `teste` (`[pergunta, resposta]`, pelo menos 2), `ligue` (ids), `fonte` (obrigatória).
 - Blocos: `["p",texto]`, `["ul",[itens]]`, `["ol",[itens]]`, `["tab",[linhas]]` (a primeira linha é o cabeçalho), `["fig",chave]`. Negrito com `<b>`.
 - Figuras: SVG com `viewBox` de 460 por 290, `currentColor` nos traços e nos textos neutros, `aria-label` descrevendo. Toda letra ou sigla que aparece na figura é explicada no resumo ou na legenda.
 - Todo termo novo em inglês entra também em `glossario`.

@@ -960,6 +960,8 @@
 {"materia": "manobra", "ingles": "static component", "portugues": "componente estático"},
 {"materia": "meteo", "ingles": "storm track", "portugues": "trajetória da tempestade"},
 {"materia": "navegacao", "ingles": "permanent indication", "portugues": "indicação permanente na tela"},
-{"materia": "legislacao", "ingles": "to keep course and speed", "portugues": "manter rumo e velocidade"}
+{"materia": "legislacao", "ingles": "to keep course and speed", "portugues": "manter rumo e velocidade"},
+{"materia": "arte", "ingles": "trim and stability booklet", "portugues": "Folheto de Trim e Estabilidade"},
+{"materia": "arte", "ingles": "loading computer", "portugues": "computador de carregamento"}
 ]
 }

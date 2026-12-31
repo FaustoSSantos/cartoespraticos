@@ -78,7 +78,7 @@ article:not(.on) .res{display:none}
 .tb{overflow-x:auto;margin:0 0 14px}.r table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.35}
 .r th,.r td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}.r th{border-bottom:2px solid var(--c)}
 .r dl.nm{margin:0;display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:0}.r .nm dt,.r .nm dd{padding:7px 0;border-bottom:1px solid var(--line)}.r .nm dt{padding-right:14px;max-width:40vw}.r .nm dd{color:var(--ink)}
-.r details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--paper)}.r summary{padding:11px 14px;font-weight:600;cursor:pointer}.r details p{padding:0 14px 12px;margin:0}
+.r details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--paper)}.r summary{padding:11px 14px;font-weight:600;cursor:pointer}.r details p{padding:0 14px 12px;margin:0}.r details ol{margin:0;padding:0 16px 10px 34px}.st+.st{margin-top:20px}
 .ts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.lg{display:flex;flex-wrap:wrap;gap:8px}.lg button{text-align:left;padding:8px 16px;line-height:1.25}
 .r .ft{font-size:14.5px;color:var(--soft)}
 body.pdf{display:block;overflow:visible;height:auto;--bg:#fff;--ink:#111;--soft:#444;--line:#bbb;--paper:#fff;color-scheme:light;font-family:Inter,"Liberation Sans",Arial,sans-serif}
@@ -90,7 +90,7 @@ body.pdf .r .es,body.pdf .r .mc{font-size:12pt}body.pdf .r .es{background:#fff;c
 body.pdf .r table{font-size:10pt}body.pdf .r tr,body.pdf .r figure,body.pdf .r .es,body.pdf .r .mc,body.pdf .r .pq,body.pdf .r li,body.pdf .nm dt,body.pdf .nm dd{break-inside:avoid}
 body.pdf .r figure svg{max-height:75mm}body.pdf .r p{orphans:3;widows:3}body.pdf .tb{overflow:visible}
 body.pdf .r .ft{font-size:9.5pt}body.pdf .r small,body.pdf .r .pq p+p{font-size:9.5pt}
-body.pdf .ln{border-bottom:1px solid #999;height:8mm;margin:0 0 2mm}body.pdf .qs{break-inside:avoid;margin-bottom:4mm}body.pdf .rp{font-size:10pt}
+body.pdf .ln{border-bottom:1px solid #999;height:8mm;margin:0 0 2mm}body.pdf .st{break-inside:avoid}body.pdf .r h3+.ft{break-after:avoid}body.pdf .qs{break-inside:avoid;margin-bottom:4mm}body.pdf .rp{font-size:10pt}
 body.pdf .ind h2{font-size:22pt}body.pdf .ind h3{font-size:13pt;margin:12pt 0 3pt}body.pdf .ind ol{columns:2;font-size:10.5pt;margin:0;padding-left:20pt}
 </style></head><body>
 <header><h1>Cartões do concurso de prático</h1><p id="estado" role="status">Abrindo os cartões</p><div class="row" id="temas" role="group" aria-label="Filtrar cartões"></div>
@@ -175,12 +175,13 @@ function listaR(){aberto=null;
 <div class="row" role="group" aria-label="Filtrar resumos">${[['todos',`Todos ${R.length}`],['hoje',`Revisar hoje ${hj}`],...Object.keys(M).filter(n).map(t=>[t,`${M[t][0]} ${n(t)}`])].map(([t,l])=>`<button data-tr="${t}" aria-pressed="${t==temaR}" ${M[t]?`style="--c:${M[t][1]};--t:${M[t][2]}"`:''}>${M[t]?'<i></i>':''}${l}</button>`).join('')}</div>
 <div class="ex"><button data-pdf="${M[temaR]?temaR:'todos'}">${M[temaR]?`PDF de ${M[temaR][0]}`:'PDF com todos os resumos'}</button></div><p id="aviso" role="status"></p><div id="rl"></div>`;
  itens();$('buscar').addEventListener('input',e=>{buscaR=e.target.value;itens()})}
-const limpo=r=>r.busca??=sem((r.titulo+' '+JSON.stringify([r.essencia,r.entenda,r.aprofunde,r.numeros,r.pegadinhas,r.ingles,r.macete])).replace(/<[^>]+>/g,''));
+const limpo=r=>r.busca??=sem((r.titulo+' '+JSON.stringify([r.essencia,r.entenda,r.aprofunde,r.numeros,r.pegadinhas,r.ingles,r.macete,r.situacoes])).replace(/<[^>]+>/g,''));
 function itens(){const q=sem(buscaR.trim()),l=ordem().filter(r=>(temaR=='todos'||(temaR=='hoje'?vence(r.id):mat(r.id)==temaR))&&(!q||limpo(r).includes(q)));
  $('rl').innerHTML=Object.keys(M).map(k=>{const g=l.filter(r=>mat(r.id)==k);return g.length?`<h2 class="m" style="--c:${M[k][1]};--t:${M[k][2]}">${M[k][0]}</h2>${g.map(r=>`<button class="li" data-ab="${r.id}">${esc(r.titulo)}${ag[r.id]?`<span class="${vence(r.id)?'hj':''}">${vence(r.id)?'revisar hoje':quando(faltam(r.id))}</span>`:''}</button>`).join('')}`:''}).join('')
  ||(temaR=='hoje'&&!q?'<p>Nenhum resumo para revisar hoje. No fim de cada resumo, responda ao teste e marque se acertou: a data da próxima revisão é calculada sozinha.</p>':'<p>Nenhum resumo encontrado.</p>')}
 const fig=k=>F[k]?`<figure>${F[k]}</figure>`:'';
 const blocos=L=>L.map(([t,x])=>t=='p'?`<p>${rico(x)}</p>`:t=='fig'?fig(x):t=='tab'?`<div class="tb"><table><thead><tr>${x[0].map(c=>`<th>${rico(c)}</th>`).join('')}</tr></thead><tbody>${x.slice(1).map(l=>`<tr>${l.map(c=>`<td>${rico(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<${t}>${x.map(i=>`<li>${rico(i)}</li>`).join('')}</${t}>`).join('');
+const sits=(r,pdf)=>!r.situacoes?.length?'':`<h3>Na prática</h3><p class="ft">Situações de estudo. Navios, portos e números são só exemplo. Decida o que faria antes de ver a solução.</p>${r.situacoes.map((s,i)=>`<div class="st">${r.situacoes.length>1?`<h4>Situação ${i+1}</h4>`:''}<p>${rico(s.texto)}</p><p><b>${rico(s.pergunta)}</b></p>${s.prova?`<p class="ft">Assunto que já caiu: ${rico(s.prova)}.</p>`:''}${pdf?'<div class="ln"></div>'.repeat(5):`<details><summary>Ver uma solução</summary><ol>${s.solucao.map(x=>`<li>${rico(x)}</li>`).join('')}</ol></details>`}</div>`).join('')}`;
 // Um resumo inteiro. pdf=true: versão para papel, com linhas para responder e gabarito no fim
 function resumo(r,pdf){const c=C.find(c=>c[0]==r.id);return `<div class="r" style="${cor(r.id)}"><header><small>${M[mat(r.id)][0]}</small><h2>${esc(r.titulo)}</h2></header>
 <div class="pq"><p><b>Antes de ler:</b> ${esc(c[2])}</p><p>Responda de cabeça primeiro, mesmo sem ter certeza. Errar antes de ler ajuda a fixar.</p></div>
@@ -192,10 +193,12 @@ ${r.pegadinhas.length?`<h3>Pegadinhas</h3><ul>${r.pegadinhas.map(x=>`<li>${rico(
 <h3>Macete</h3><div class="mc">${rico(r.macete)}</div>
 <h3>Em inglês</h3>${c[5]?`<p><b>Termos:</b> <span lang="en">${esc(c[5])}</span></p>`:''}${r.ingles.map(x=>`<p lang="en">${rico(x)}</p>`).join('')}
 ${r.jacaiu||r.norma?`<h3>O que já caiu</h3>${r.jacaiu?`<p>${rico(r.jacaiu)}</p>`:''}${r.norma?`<p><b>Atenção, a norma mudou:</b> ${rico(r.norma)}</p>`:''}`:''}
+${sits(r,pdf)}
 <h3>Teste-se</h3>${pdf?`${r.teste.map(([q],i)=>`<div class="qs"><p><b>${i+1}.</b> ${rico(q)}</p><div class="ln"></div><div class="ln"></div></div>`).join('')}`
 :`<p>Responda em voz alta e só depois toque para conferir.</p>${r.teste.map(([q,a])=>`<details><summary>${rico(q)}</summary><p>${rico(a)}</p></details>`).join('')}<div class="ts"><button data-rv="1">Acertei tudo</button><button data-rv="0">Errei alguma</button></div><p id="aviso2" role="status">${ag[r.id]?`Próxima revisão: ${vence(r.id)?'hoje':quando(faltam(r.id))}.`:'Marque o resultado para programar a próxima revisão.'}</p>`}
 <h3>Explique com as suas palavras</h3><p>Sem olhar, explique em um minuto: ${esc(r.titulo)}. Diga o que é, por que acontece e um exemplo seu, a bordo. Onde você travar é o ponto a reler.</p>${pdf?'<div class="ln"></div>'.repeat(5):''}
 <h3>Ligue com</h3>${pdf?`<p>${r.ligue.map(i=>esc(R.find(x=>x.id==i)?.titulo??'')).join('; ')}.</p>`:`<div class="lg">${r.ligue.map(i=>{const x=R.find(x=>x.id==i);return x?`<button data-ab="${i}">${esc(x.titulo)}</button>`:''}).join('')}</div>`}
+${pdf&&r.situacoes?.length?`<h3>Solução ${r.situacoes.length>1?'das situações':'da situação'}</h3><div class="rp">${r.situacoes.map((s,i)=>`${r.situacoes.length>1?`<p><b>Situação ${i+1}</b></p>`:''}<ol>${s.solucao.map(x=>`<li>${rico(x)}</li>`).join('')}</ol>`).join('')}</div>`:''}
 ${pdf?`<h3>Gabarito do teste</h3><div class="rp">${r.teste.map(([,a],i)=>`<p><b>${i+1}.</b> ${rico(a)}</p>`).join('')}</div>`:''}
 <h3>Fonte</h3><p class="ft">${rico(r.fonte)}</p></div>`}
 function abre(id,de){const r=R.find(r=>r.id==id);if(tela!='res')vai('res');if(!r){listaR();return}
