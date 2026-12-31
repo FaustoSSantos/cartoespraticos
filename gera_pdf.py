@@ -1,15 +1,15 @@
 """Gera os PDFs dos resumos na pasta pdf: python3 gera_pdf.py (--tudo refaz todos)
 Usa a própria tela do aplicativo (index.html?pdf=ID), no Chrome, pelo Playwright. Refaz só o que mudou."""
 import hashlib, http.server, json, pathlib, re, sys, threading, functools
-VERSAO='2'  # aumentar quando mudar o desenho do PDF no index.html
+VERSAO='3'  # aumentar quando mudar o desenho do PDF no index.html
 RAIZ=pathlib.Path(__file__).resolve().parent; PASTA=RAIZ/'pdf'
 def marcas():
     c=json.loads((RAIZ/'cartoes.json').read_text('utf-8'))['cartoes']; r=json.loads((RAIZ/'resumos.json').read_text('utf-8'))
     c={x['id']:x for x in c}; h=lambda o:hashlib.sha256((VERSAO+json.dumps(o,ensure_ascii=False,sort_keys=True)).encode()).hexdigest()[:16]
     m={}; grupo={}
     for x in r['resumos']:
-        figs=x['figuras']+re.findall(r'\["fig", "(\w+)"\]',json.dumps(x['entenda']))
-        k=c[x['id']]; m[x['id']]=h([x,k['pergunta'],k.get('termos'),k['materia'],[r['figuras'][f] for f in figs]])
+        figs=x['figuras']+re.findall(r'\["fig", "(\w+)"\]',json.dumps([x['entenda'],x['aprofunde']]))
+        k=c[x['id']]; m[x['id']]=h([x,k['pergunta'],k.get('termos'),k['materia'],[r['figuras'][f] for f in figs],[r['questoes'][q] for q in x.get('questoes',[])]])
         for g in (k['materia'],'todos'): grupo.setdefault(g,[]).append(x['id'])
     for g,l in grupo.items(): m[g]=h([m[i] for i in l])
     return m
