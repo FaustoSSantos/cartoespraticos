@@ -19,6 +19,15 @@ O aplicativo é servido pelo GitHub Pages a partir da branch `main`. Para acresc
 - **Regra geral: tudo que já caiu em prova entra no resumo do tema**, na íntegra e com gabarito escondido, inclusive em cartão antigo. Vale também para questão vizinha, que cobre o mesmo assunto por outro ângulo. O que a questão ensina e o resumo ainda não explica entra no comentário ou no próprio resumo.
 - Gabarito antigo não é prova de que a resposta vale hoje. Se a questão depende de norma, conferir na norma em vigor e, se mudou o número ou o conteúdo, preencher `norma` no resumo.
 
+## Regras confirmadas pelo Fausto em 01/01/2027
+Ele reviu todas as regras e manteve todas. Estas ainda não estavam escritas aqui:
+- Não repetir no bate-bola tema que já virou cartão ou já foi perguntado. Perguntar também o que nunca caiu.
+- Corrigir o inglês dele quando soar como tradução literal, e corrigir todo termo que não seja o técnico.
+- Edição antiga de livro é só apoio. Material de cursinho é só guia: tudo se confere na norma e na bibliografia.
+- Se a norma mudou algo que está num cartão, corrigir o cartão.
+- Questões de cálculo ficam para depois, em sessão própria com papel e caneta, passo a passo e com muitos exercícios.
+- Por voz, explicar devagar, em partes pequenas, e perguntar só depois de terminar o resumo.
+
 ## Cartão e resumo
 - **Resposta do cartão:** só o que a banca espera que o candidato escreva numa prova dissertativa. Texto corrido, linguagem técnica, em geral de 60 a 130 palavras, sem figura, macete, pegadinha nem histórico. Pergunta em inglês, resposta em inglês.
 - **Resumo:** o material denso, com as figuras. Mais informação que a resposta, sempre fiel à bibliografia da NORMAM-311.
