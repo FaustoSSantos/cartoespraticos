@@ -20,6 +20,7 @@ for c in d['cartoes']:
     for k in ('titulo','essencia','aprofunde','macete','ingles','fonte','ligue'):
         if not r.get(k): e.append(f"{i}: resumo sem {k}")
     if len(r['teste'])<2: e.append(f"{i}: resumo com menos de 2 perguntas no teste")
+    if len(r.get('pegadinhas') or [])<3: e.append(f"{i}: resumo com menos de 3 pegadinhas")
     S=r.get('situacoes') or []
     if not S: e.append(f"{i}: resumo sem situação prática")
     e+=[f"{i}: situação incompleta" for x in S if not x.get('texto') or not x.get('pergunta') or len(x.get('solucao') or [])<2]
