@@ -192,7 +192,7 @@ return `<h3>Questões de prova</h3><p class="ft">Texto original das provas da Ma
 // Um resumo inteiro. pdf=true: versão para papel, com linhas para responder e gabarito no fim
 function resumo(r,pdf){const c=C.find(c=>c[0]==r.id);return `<div class="r" style="${cor(r.id)}"><header><small>${M[mat(r.id)][0]}</small><h2>${esc(r.titulo)}</h2></header>
 <div class="pq"><p><b>Antes de ler:</b> ${esc(c[2])}</p><p>Responda de cabeça primeiro, mesmo sem ter certeza. Errar antes de ler ajuda a fixar.</p></div>
-<div class="es">${rico(r.essencia)}</div>${r.figuras.map(fig).join('')}
+<div class="es">${rico(r.essencia)}</div>${r.figuras.filter(k=>!JSON.stringify([r.entenda,r.aprofunde]).includes(`["fig","${k}"]`)).map(fig).join('')}
 ${r.entenda.length?`<h3>Entenda</h3>${blocos(r.entenda)}`:''}
 ${r.aprofunde.length?`<h3>Aprofunde</h3>${r.aprofunde.map(([t,b])=>`<h4>${rico(t)}</h4>${blocos(b)}`).join('')}`:''}
 ${r.numeros.length?`<h3>Para gravar</h3><dl class="nm">${r.numeros.map(([a,b])=>`<dt>${rico(a)}</dt><dd>${rico(b)}</dd>`).join('')}</dl>`:''}

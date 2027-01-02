@@ -1,7 +1,7 @@
 """Gera os PDFs dos resumos na pasta pdf: python3 gera_pdf.py (--tudo refaz todos)
 Usa a própria tela do aplicativo (index.html?pdf=ID), no Chrome, pelo Playwright. Refaz só o que mudou."""
 import hashlib, http.server, json, pathlib, re, sys, threading, functools
-VERSAO='3'  # aumentar quando mudar o desenho do PDF no index.html
+VERSAO='4'  # aumentar quando mudar o desenho do PDF no index.html
 RAIZ=pathlib.Path(__file__).resolve().parent; PASTA=RAIZ/'pdf'
 def marcas():
     c=json.loads((RAIZ/'cartoes.json').read_text('utf-8'))['cartoes']; r=json.loads((RAIZ/'resumos.json').read_text('utf-8'))
