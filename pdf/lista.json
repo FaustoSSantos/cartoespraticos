@@ -123,12 +123,14 @@
 "epirb-sart": "2e1cf00d8cb1e7fe",
 "vento-real-aparente": "c2c088be3a8c1ece",
 "cts": "e5445b96da5ca5e9",
+"regra-18": "9c915c5f98dcd2d4",
+"ponto-orvalho": "85320231a0361201",
 "manobra": "43ee15721a34be52",
-"todos": "144287d9879e5bc3",
-"legislacao": "ba54b805698b818f",
+"todos": "b23dbd25245e4345",
+"legislacao": "d415072dfd88db6f",
 "navegacao": "ba2ba9caf8f1ef7b",
 "arte": "c4067fd16f7a13ef",
-"meteo": "ce8dccd5fe8aa5ad",
+"meteo": "aefc7e9be5f0a4d1",
 "comunicacoes": "206c82a545914b81",
 "gerais": "9990ca0021dc6c20"
 }
